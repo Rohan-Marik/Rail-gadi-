@@ -11,7 +11,7 @@
     "dev": "node scripts/dev.mjs",
     "dev:api": "npm run dev --workspace=@railgaadi/api",
     "dev:web": "npm run dev --workspace=@railgaadi/web",
-    "build": "npm run build --workspace=@railgaadi/shared && npm run build --workspace=@railgaadi/api && npm run build --workspace=@railgaadi/web",
+    "build": "npm run build --workspace=@railgaadi/api && npm run build --workspace=@railgaadi/web",
     "test": "npm run test --workspace=@railgaadi/shared && npm run test --workspace=@railgaadi/api && npm run test --workspace=@railgaadi/web",
     "typecheck": "npm run typecheck --workspace=@railgaadi/shared && npm run typecheck --workspace=@railgaadi/api && npm run typecheck --workspace=@railgaadi/web"
   },
