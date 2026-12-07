@@ -56,6 +56,10 @@ The API reads the monorepo-root `.env` file. The frontend defaults to `http://lo
 
 GitHub Actions runs the type checks, tests, and production build for pushes and pull requests.
 
+## Vercel Deployment
+
+The root `vercel.json` configures this monorepo as a multi-service Vercel project. It deploys `apps/api` as the NestJS API and `apps/web` as the Next.js frontend; requests under `/api/` are routed to the API service and all other requests to the frontend. Configure the API's provider credentials and production database/cache environment variables in the Vercel project settings.
+
 ## Implemented Phase 1–3 Endpoints (`/api/v1`)
 
 - `GET /api/v1/health`
