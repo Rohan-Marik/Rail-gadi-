@@ -2,11 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "api": {
-      "root": "apps/api",
+      "root": "api",
       "framework": "nestjs"
     },
     "web": {
-      "root": "apps/web",
+      "root": "web",
       "framework": "nextjs"
     }
   },
