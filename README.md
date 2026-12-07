@@ -45,7 +45,7 @@ railGadi/
    npm run dev
    ```
 
-The API reads the monorepo-root `.env` file. The frontend defaults to `http://localhost:4000/api/v1`; to change it, set `NEXT_PUBLIC_API_BASE_URL` in `apps/web/.env.local`. `RAILRADAR_BASE_URL` should be the API origin (for example, `https://api.railradar.in`); the adapter adds the `/v1` path. Without provider credentials, affected endpoints return an explicit configuration error instead of sample data. Keep real credentials in local environment files; `.env.example` contains placeholders and is safe to commit.
+The API reads the monorepo-root `.env` file. In development, the frontend defaults to `http://localhost:4000/api/v1`; to change it, set `NEXT_PUBLIC_API_BASE_URL` in `apps/web/.env.local`. In production, the frontend defaults to the same-origin `/api/v1` route, which Vercel rewrites to the API service. Avoid setting a localhost URL for `NEXT_PUBLIC_API_BASE_URL` in Vercel. `RAILRADAR_BASE_URL` should be the API origin (for example, `https://api.railradar.in`); the adapter adds the `/v1` path. Without provider credentials, affected endpoints return an explicit configuration error instead of sample data. Keep real credentials in local environment files; `.env.example` contains placeholders and is safe to commit.
 
 ## Scripts
 

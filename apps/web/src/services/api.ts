@@ -9,8 +9,21 @@ import type {
   Weather,
 } from '@railgaadi/shared';
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, '') || 'http://localhost:4000/api/v1';
+export function resolveApiBase(configuredApiBase: string | undefined, isProduction: boolean): string {
+  const normalizedApiBase = configuredApiBase?.replace(/\/$/, '');
+  const isLocalApiBase = /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(?:\/|$)/i.test(
+    normalizedApiBase ?? '',
+  );
+
+  return isProduction && (!normalizedApiBase || isLocalApiBase)
+    ? '/api/v1'
+    : normalizedApiBase || 'http://localhost:4000/api/v1';
+}
+
+const API_BASE = resolveApiBase(
+  process.env.NEXT_PUBLIC_API_BASE_URL,
+  process.env.NODE_ENV === 'production',
+);
 
 export class ApiClientError extends Error {
   constructor(
