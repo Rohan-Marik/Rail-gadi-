@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-rg-bg: #ffffff;
+  --color-rg-surface: #f8fafc;
+  --color-rg-primary: #2563eb;
+  --color-rg-primary-hover: #1d4ed8;
+  --color-rg-text: #111827;
+  --color-rg-text-secondary: #64748b;
+  --color-rg-text-muted: #94a3b8;
+  --color-rg-border: #e5e7eb;
+  --color-rg-success: #16a34a;
+  --color-rg-warning: #d97706;
+  --color-rg-danger: #dc2626;
+  --color-rg-info: #0284c7;
+
+  --shadow-rg-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-rg-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-rg-lg: 0 16px 48px rgba(15, 23, 42, 0.12);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: #f8fafc;
+  color: #111827;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  color: #0f172a;
+  background: rgba(96, 165, 250, 0.28);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.45);
+  outline-offset: 3px;
+}
+
+.app-main-background {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 92% 0%, rgba(59, 130, 246, 0.12), transparent 30rem),
+    radial-gradient(circle at 4% 28%, rgba(14, 165, 233, 0.07), transparent 26rem),
+    linear-gradient(145deg, #fbfdff 0%, #f7f9fd 58%, #f5f8fc 100%);
+}
+
+.app-main-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(100, 116, 139, 0.16) 0.65px, transparent 0.65px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.32), transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.32), transparent 72%);
+}
+
+.dashboard-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(118deg, #0b1730 0%, #102b55 56%, #14508a 100%);
+}
+
+.dashboard-hero::before {
+  position: absolute;
+  z-index: -1;
+  top: -12rem;
+  right: -8rem;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.34), transparent 68%);
+  content: "";
+  pointer-events: none;
+}
+
+.dashboard-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(rgba(191, 219, 254, 0.22) 0.7px, transparent 0.7px);
+  background-size: 24px 24px;
+  content: "";
+  mask-image: linear-gradient(115deg, transparent 18%, rgba(0, 0, 0, 0.62) 100%);
+  pointer-events: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* MapLibre clean attribution & dark canvas baseline */
+.maplibregl-map {
+  background-color: #111827;
+  font-family: var(--font-sans);
+}
+
+.maplibregl-ctrl-attrib {
+  background-color: rgba(17, 24, 39, 0.78) !important;
+  color: #94a3b8 !important;
+  font-size: 11px !important;
+  border-radius: 8px 0 0 0;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #cbd5e1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
